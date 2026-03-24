@@ -1,6 +1,6 @@
 # FaceCloud Architecture & Workflows
 
-## 🏗 System Architecture
+##  System Architecture
 
 ```mermaid
 graph TD
@@ -41,7 +41,7 @@ graph TD
     SocketServer <--> RoomLogic
 ```
 
-## 📊 Database Schema (Prisma)
+##  Database Schema (Prisma)
 
 ```mermaid
 erDiagram
@@ -77,7 +77,7 @@ erDiagram
     }
 ```
 
-## 🔄 Real-time Communication Flow
+##  Real-time Communication Flow
 
 ```mermaid
 sequenceDiagram
@@ -106,7 +106,7 @@ sequenceDiagram
     S-->>C1: user-left { userId: "B" }
 ```
 
-## 🛠 Core Workflows
+##  Core Workflows
 
 ### 1. Face Capture & 3D Visualization
 1. **Camera Initialization**: Access webcam via `navigator.mediaDevices.getUserMedia`.
