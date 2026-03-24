@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title: "FaceCloud - 3D Face Point Cloud Sharing",
   description: "Modern real-time 3D face point cloud platform built with TypeScript, Tailwind CSS, and shadcn/ui.",
   keywords: ["FaceCloud", "Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "3D", "React"],
-  authors: [{ name: "FaceCloud Team" }],
+  authors: [{ name: "Selma Haci Développement" }],
   icons: {
     icon: "/favicon.ico",
   },

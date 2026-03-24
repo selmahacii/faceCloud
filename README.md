@@ -128,3 +128,12 @@ sequenceDiagram
     - **CSV**: Tabular landmark coordinates.
     - **PLY**: Generate 3D point cloud file format for external software (Blender, MeshLab).
 4. **Delivery**: Binary stream sent to client for browser download.
+
+---
+
+## 📜 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+Copyright © 2026 **Selma Haci Développement**
+
