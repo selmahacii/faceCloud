@@ -1,0 +1,56 @@
+// FaceCloud Prisma Schema
+// Real-time 3D face point cloud platform
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String   @id @default(cuid())
+  email          String   @unique
+  username       String   @unique
+  hashedPassword String
+  isActive       Boolean  @default(true)
+  isDeleted      Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  lastLoginAt    DateTime?
+
+  sessions RecordingSession[]
+}
+
+model RecordingSession {
+  id          String   @id @default(cuid())
+  userId      String
+  title       String   @default("Untitled Session")
+  description String   @default("")
+  frameCount  Int      @default(0)
+  durationMs  Int      @default(0)
+  fps         Float    @default(30.0)
+  isPublic    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user   User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  frames FrameData[]
+
+  @@index([userId])
+  @@index([createdAt])
+}
+
+model FrameData {
+  id          String @id @default(cuid())
+  sessionId   String
+  frameIndex  Int
+  timestampMs Int
+  landmarks   String // JSON stringified array of 1404 floats (468 landmarks × 3 coords)
+
+  session RecordingSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId])
+  @@index([frameIndex])
+}
