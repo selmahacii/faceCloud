@@ -40,12 +40,11 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 local-*
-.claude
-.z-ai-config
-dev.log
-test
-prompt
 
-server.log
-# Skills directory
-/skills/
+# logs
+*.log
+
+# build
+.next/
+dist/
+build/
